@@ -80,9 +80,9 @@ def show_history():
 
     console.print(
         Panel(
-            f"[green]Перемог: {wins}[/green]"
-            f"[red]Поразок: {loses}[/red]"
-            f"[yellow]Нічиїх: {draws}[/yellow]",
+            f"[green]Перемог: {wins}[/green] "
+            f"[red]Поразок: {loses}[/red] "
+            f"[yellow]Нічиїх: {draws}[/yellow] ",
             title="Статистика",
             border_style="magenta"
         )
