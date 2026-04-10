@@ -80,7 +80,25 @@ def show_history():
 
     console.print(
         Panel(
-            f"[green]Перемог: {wins}[/green]",
-            f"[red]Поразок: []"
+            f"[green]Перемог: {wins}[/green]"
+            f"[red]Поразок: {loses}[/red]"
+            f"[yellow]Нічиїх: {draws}[/yellow]",
+            title="Статистика",
+            border_style="magenta"
         )
     )
+
+    Prompt.ask("\nНатисніть Enter щоб повернутись в меню")
+
+
+while True:
+    show_menu()
+    choice = Prompt.ask("Ваш вибір", choices=["1", "2", "3"])
+
+    if choice == "1":
+        game_play()
+        Prompt.ask("Натисніть Enter щоб повернутись в меню")
+    elif choice == "2":
+        show_history()
+    else:
+        console.print("[bolt red]До побачення[/bolt red]")
