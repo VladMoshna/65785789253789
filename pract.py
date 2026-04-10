@@ -24,11 +24,11 @@ def get_result(player, pc):
     
 def color_result(result):
     if result == "Перемога":
-        console.print("Перемога", style="green")
+        return "[green]Перемога[/green]"
     elif result == "Поразка":
-        console.print("Поразка", style="red")
+        return "[red]Поразка[/red]"
     else:
-        console.print("Нічия", style="yellow")
+        return "[yellow]Нічия[/yellow]"
 
 def game_play():
     choice_map = {
@@ -66,3 +66,21 @@ def show_history():
 
     for i, round_data in enumerate(history, start=1):
         result_colored = color_result(round_data["result"])
+
+        if round_data["result"] == "Перемога":
+            wins += 1
+        elif round_data["result"] == "Поразка":
+            loses += 1
+        else:
+            draws += 1
+        
+        table.add_row(str(i), round_data["player"], round_data["computer"], result_colored)
+
+    console.print(table)
+
+    console.print(
+        Panel(
+            f"[green]Перемог: {wins}[/green]",
+            f"[red]Поразок: []"
+        )
+    )
